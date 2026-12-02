@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<h1>Gestion du cabinet médical</h1>
+
+<h2>Médecins et patients</h2>
+<div class="grid">
+  <a class="tile" href="{% url 'liste_medecins' %}"><span>🩺</span>Liste des médecins</a>
+  <a class="tile" href="{% url 'liste_patients' %}"><span>🧑‍🤝‍🧑</span>Liste des patients</a>
+</div>
+
+<h2>Rendez-vous</h2>
+<div class="grid">
+  <a class="tile" href="{% url 'liste_rdv' %}"><span>📅</span>Tous les rendez-vous</a>
+  <a class="tile" href="{% url 'rdv_par_statut' 'en-attente' %}"><span>⏳</span>En attente</a>
+  <a class="tile" href="{% url 'rdv_par_statut' 'confirme' %}"><span>✅</span>Confirmés</a>
+  <a class="tile" href="{% url 'rdv_par_statut' 'annule' %}"><span>❌</span>Annulés</a>
+</div>
+
+<h2>Administration</h2>
+<div class="grid">
+  <a class="tile" href="{% url 'admin:index' %}"><span>⚙️</span>Back-Office</a>
+</div>
+{% endblock %}

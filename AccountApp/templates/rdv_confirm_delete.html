@@ -1,0 +1,9 @@
+<h1>Supprimer le rendez-vous</h1>
+<p>Voulez-vous vraiment supprimer le rendez-vous du
+  <b>{{ object.appointment_date|date:"d/m/Y H:i" }}</b> avec
+  <b>{{ object.doctor.username }}</b> ?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Oui, supprimer</button>
+  <a href="{% url 'mes_rdv' view.kwargs.patient_id %}">Non, retour</a>
+</form>

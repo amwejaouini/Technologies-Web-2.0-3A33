@@ -66,3 +66,7 @@ class Appointment(models.Model):  # Entité associative autonome : relie un méd
 
     def __str__(self):  # Représentation textuelle d'un rendez-vous
         return f"{self.patient} avec {self.doctor} le {self.appointment_date:%d/%m/%Y %H:%M}"  # Ex : "Sara T avec Dr Ali Ben le 20/11/2026 10:00"
+        from django.urls import reverse
+# ...
+    def get_absolute_url(self):
+        return reverse('rdv_detail', args=[self.pk])

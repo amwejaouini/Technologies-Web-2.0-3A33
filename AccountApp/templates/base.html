@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cabinet médical{% endblock %}</title>
+  <style>
+    :root { --main:#0d6efd; --dark:#0b3d91; --bg:#f4f7fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:var(--bg); color:#1f2937; }
+
+    header { background:var(--dark); padding:0 24px; }
+    nav { max-width:1000px; margin:auto; display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+    nav .brand { color:#fff; font-weight:700; font-size:1.2rem; margin-right:auto; }
+    nav a { color:#dbe7ff; text-decoration:none; padding:16px 0; }
+    nav a:hover { color:#fff; }
+
+    main { max-width:1000px; margin:28px auto; padding:0 24px; }
+    h1 { color:var(--dark); margin-top:0; }
+    h2 { color:#374151; }
+    a { color:var(--main); }
+
+    table { width:100%; border-collapse:collapse; background:#fff; border:none;
+            border-radius:8px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.1); margin:12px 0; }
+    th { background:var(--main); color:#fff; text-align:left; }
+    th, td { padding:10px 14px; border:none; border-bottom:1px solid #e5e7eb; }
+
+    ul { background:#fff; padding:14px 14px 14px 36px; border-radius:8px;
+         box-shadow:0 1px 4px rgba(0,0,0,.1); line-height:1.9; }
+
+    button { background:var(--main); color:#fff; border:0; padding:7px 16px;
+             border-radius:6px; cursor:pointer; font-size:.95rem; }
+    button:hover { background:var(--dark); }
+    button:disabled { background:#9ca3af; cursor:not-allowed; }
+
+    form p { margin:14px 0; }
+    label { display:block; font-weight:600; margin-bottom:4px; }
+    input, select, textarea { padding:8px; border:1px solid #cbd5e1; border-radius:6px; min-width:260px; }
+    .errorlist { color:#b91c1c; padding-left:18px; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin:20px 0; }
+    .tile { display:block; background:#fff; border-radius:10px; padding:22px; text-align:center;
+            text-decoration:none; color:#1f2937; font-weight:600;
+            box-shadow:0 1px 4px rgba(0,0,0,.1); transition:transform .15s; }
+    .tile:hover { transform:translateY(-4px); }
+    .tile span { display:block; font-size:2rem; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="brand">🏥 Cabinet médical</span>
+      <a href="{% url 'accueil' %}">Accueil</a>
+      <a href="{% url 'liste_medecins' %}">Médecins</a>
+      <a href="{% url 'liste_patients' %}">Patients</a>
+      <a href="{% url 'liste_rdv' %}">Rendez-vous</a>
+      <a href="{% url 'admin:index' %}">Back-Office</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
